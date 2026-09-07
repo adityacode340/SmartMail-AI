@@ -1,0 +1,20 @@
+:root{
+  --primary:#4F46E5;
+  --primary-light:#6366F1;
+
+  --sidebar:#0F172A;
+  --background:#F8FAFC;
+
+  --card:#FFFFFF;
+
+  --success:#22C55E;
+  --warning:#F59E0B;
+  --danger:#EF4444;
+
+  --text:#111827;
+  --text-light:#6B7280;
+
+  --border:#E5E7EB;
+
+  --radius:16px;
+}
