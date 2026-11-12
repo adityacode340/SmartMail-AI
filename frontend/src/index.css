@@ -13,6 +13,106 @@ body,
 
 body {
   background: #f8fafc;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
     sans-serif;
+}
+
+/* ========================================
+   EMAIL HTML CONTENT
+   ======================================== */
+
+.email-body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Prevent Gmail HTML from becoming wider than the card */
+.email-body * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Images */
+.email-body img {
+  max-width: 100% !important;
+  width: auto;
+  height: auto !important;
+  display: block;
+}
+
+/* Tables are very common in HTML emails */
+.email-body table {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* Prevent table cells from forcing the card wider */
+.email-body td,
+.email-body th {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Links */
+.email-body a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: #4f46e5;
+}
+
+/* Paragraph spacing */
+.email-body p {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Headings */
+.email-body h1,
+.email-body h2,
+.email-body h3,
+.email-body h4 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+/* Lists */
+.email-body ul,
+.email-body ol {
+  max-width: 100%;
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+/* Blockquotes */
+.email-body blockquote {
+  max-width: 100%;
+  margin: 12px 0;
+  padding-left: 12px;
+  border-left: 3px solid #cbd5e1;
+}
+
+/* Long text / URLs */
+.email-body pre,
+.email-body code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }

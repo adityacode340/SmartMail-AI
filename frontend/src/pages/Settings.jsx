@@ -1,362 +1,397 @@
 import { useState } from "react";
 
 import {
-  // eslint-disable-next-line no-unused-vars
-  HiOutlineEnvelope,
-  HiOutlineSparkles,
+  HiOutlineCog6Tooth,
   HiOutlineBell,
-  HiOutlineMoon,
   HiOutlineShieldCheck,
-  HiOutlineArrowRightOnRectangle,
+  HiOutlineSparkles,
+  HiOutlineEnvelope,
+  HiOutlineCheckCircle,
+  HiOutlineInformationCircle,
 } from "react-icons/hi2";
 
+function readSavedSettings() {
+  try {
+    return JSON.parse(localStorage.getItem("smartmail-settings") || "{}") || {};
+  } catch (error) {
+    console.error("Unable to load saved settings:", error);
+    return {};
+  }
+}
+
+function Toggle({ enabled, onChange }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!enabled)}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition ${
+        enabled ? "bg-indigo-600" : "bg-slate-300"
+      }`}
+      aria-pressed={enabled}
+      aria-label="Toggle setting"
+    >
+      <span
+        className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition ${
+          enabled ? "left-6" : "left-1"
+        }`}
+      />
+    </button>
+  );
+}
+
 function Settings() {
-  const [aiEnabled, setAiEnabled] = useState(true);
-  const [autoAnalyze, setAutoAnalyze] = useState(true);
-  const [notifications, setNotifications] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
-  const [threshold, setThreshold] = useState(70);
+  const [savedSettings] = useState(readSavedSettings);
+  const [notifications, setNotifications] = useState(savedSettings.notifications ?? true);
+  const [autoClassification, setAutoClassification] = useState(savedSettings.autoClassification ?? true);
+  const [highPriorityAlerts, setHighPriorityAlerts] = useState(savedSettings.highPriorityAlerts ?? true);
+  const [saveMessage, setSaveMessage] = useState("");
+
+  const saveSettings = () => {
+    const settings = {
+      notifications,
+      autoClassification,
+      highPriorityAlerts,
+    };
+
+    localStorage.setItem("smartmail-settings", JSON.stringify(settings));
+
+    setSaveMessage("Settings saved successfully.");
+
+    setTimeout(() => {
+      setSaveMessage("");
+    }, 2500);
+  };
+
+  const resetSettings = () => {
+    setNotifications(true);
+    setAutoClassification(true);
+    setHighPriorityAlerts(true);
+
+    localStorage.removeItem("smartmail-settings");
+
+    setSaveMessage("Settings reset to default.");
+
+    setTimeout(() => {
+      setSaveMessage("");
+    }, 2500);
+  };
 
   return (
-    <div className="max-w-5xl">
-
-      {/* Header */}
+    <div className="min-w-0">
+      {/* HEADER */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-800">
-          Settings
-        </h1>
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50">
+            <HiOutlineCog6Tooth className="h-6 w-6 text-indigo-600" />
+          </div>
 
-        <p className="mt-2 text-slate-500">
-          Manage your SmartMail AI preferences and Gmail connection.
-        </p>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-800">
+              Settings
+            </h1>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Manage your SmartMail-AI preferences.
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Gmail Account */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* SUCCESS MESSAGE */}
+      {saveMessage && (
+        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+          <HiOutlineCheckCircle className="h-5 w-5 shrink-0 text-emerald-600" />
 
-        <div className="border-b border-slate-100 px-6 py-5">
-          <h2 className="text-lg font-bold text-slate-800">
-            Gmail Account
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Account currently connected to SmartMail AI.
+          <p className="text-sm font-semibold text-emerald-700">
+            {saveMessage}
           </p>
         </div>
+      )}
 
-        <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-
-          <div className="flex items-center gap-4">
-
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
-              A
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* EMAIL SETTINGS */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-slate-100 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50">
+              <HiOutlineEnvelope className="h-5 w-5 text-indigo-600" />
             </div>
 
             <div>
-              <p className="font-semibold text-slate-700">
-                Aditya
-              </p>
+              <h2 className="font-bold text-slate-800">Email & AI</h2>
 
-              <p className="text-sm text-slate-400">
-                Gmail User
+              <p className="text-xs text-slate-400">
+                Control email analysis behavior.
               </p>
             </div>
-
           </div>
 
-          <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="divide-y divide-slate-100">
+            {/* AUTO CLASSIFICATION */}
+            <div className="flex items-center justify-between gap-5 p-6">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-700">
+                  Automatic Classification
+                </h3>
 
-            <span className="text-xs font-semibold text-emerald-600">
-              Connected
-            </span>
+                <p className="mt-1 max-w-md text-xs leading-5 text-slate-400">
+                  Automatically analyze Gmail messages using the SmartMail-AI
+                  classification service.
+                </p>
+              </div>
+
+              <Toggle
+                enabled={autoClassification}
+                onChange={setAutoClassification}
+              />
+            </div>
+
+            {/* NOTIFICATIONS */}
+            <div className="flex items-center justify-between gap-5 p-6">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-700">
+                  Email Notifications
+                </h3>
+
+                <p className="mt-1 max-w-md text-xs leading-5 text-slate-400">
+                  Allow SmartMail-AI notification preferences to be enabled for
+                  important email activity.
+                </p>
+              </div>
+
+              <Toggle enabled={notifications} onChange={setNotifications} />
+            </div>
+
+            {/* HIGH PRIORITY */}
+            <div className="flex items-center justify-between gap-5 p-6">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-700">
+                  High Priority Alerts
+                </h3>
+
+                <p className="mt-1 max-w-md text-xs leading-5 text-slate-400">
+                  Highlight messages that SmartMail-AI identifies as high
+                  priority.
+                </p>
+              </div>
+
+              <Toggle
+                enabled={highPriorityAlerts}
+                onChange={setHighPriorityAlerts}
+              />
+            </div>
           </div>
-
-        </div>
-      </section>
-
-      {/* AI Settings */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-        <div className="border-b border-slate-100 px-6 py-5">
-          <div className="flex items-center gap-2">
-
-            <HiOutlineSparkles className="h-5 w-5 text-indigo-600" />
-
-            <h2 className="text-lg font-bold text-slate-800">
-              AI Classification
-            </h2>
-
-          </div>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Configure how SmartMail AI analyzes your emails.
-          </p>
-        </div>
-
-        {/* AI Toggle */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
-
-          <div className="pr-6">
-            <p className="font-medium text-slate-700">
-              Enable AI Classification
-            </p>
-
-            <p className="mt-1 text-sm text-slate-400">
-              Allow SmartMail AI to automatically classify your emails.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setAiEnabled(!aiEnabled)}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              aiEnabled
-                ? "bg-indigo-600"
-                : "bg-slate-300"
-            }`}
-          >
-            <span
-              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${
-                aiEnabled
-                  ? "left-6"
-                  : "left-1"
-              }`}
-            />
-          </button>
-
         </div>
 
-        {/* Auto Analyze */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+        {/* SECURITY */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-slate-100 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50">
+              <HiOutlineShieldCheck className="h-5 w-5 text-emerald-600" />
+            </div>
 
-          <div className="pr-6">
-            <p className="font-medium text-slate-700">
-              Automatically Analyze New Emails
-            </p>
-
-            <p className="mt-1 text-sm text-slate-400">
-              Analyze new Gmail messages when they arrive.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setAutoAnalyze(!autoAnalyze)}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              autoAnalyze
-                ? "bg-indigo-600"
-                : "bg-slate-300"
-            }`}
-          >
-            <span
-              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${
-                autoAnalyze
-                  ? "left-6"
-                  : "left-1"
-              }`}
-            />
-          </button>
-
-        </div>
-
-        {/* Confidence */}
-        <div className="px-6 py-5">
-
-          <div className="flex items-center justify-between">
             <div>
-              <p className="font-medium text-slate-700">
-                Confidence Threshold
-              </p>
+              <h2 className="font-bold text-slate-800">Security</h2>
 
-              <p className="mt-1 text-sm text-slate-400">
-                Only show AI predictions above this confidence level.
+              <p className="text-xs text-slate-400">
+                Gmail authentication and access.
               </p>
             </div>
-
-            <span className="rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-600">
-              {threshold}%
-            </span>
           </div>
 
-          <input
-            type="range"
-            min="50"
-            max="95"
-            value={threshold}
-            onChange={(e) =>
-              setThreshold(Number(e.target.value))
-            }
-            className="mt-5 w-full accent-indigo-600"
-          />
+          <div className="p-6">
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
+              <div className="flex items-start gap-3">
+                <HiOutlineCheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
 
-          <div className="mt-2 flex justify-between text-xs text-slate-400">
-            <span>50%</span>
-            <span>95%</span>
+                <div>
+                  <p className="text-sm font-bold text-emerald-700">
+                    Google OAuth 2.0
+                  </p>
+
+                  <p className="mt-1 text-xs leading-5 text-emerald-600">
+                    Your Gmail account is connected using Google's OAuth
+                    authentication system.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="text-xs font-medium text-slate-400">
+                  Password Storage
+                </p>
+
+                <p className="mt-1 text-sm font-semibold text-slate-700">
+                  Not stored
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="text-xs font-medium text-slate-400">
+                  Gmail Access
+                </p>
+
+                <p className="mt-1 text-sm font-semibold text-slate-700">
+                  Read-only
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="text-xs font-medium text-slate-400">
+                  Authentication
+                </p>
+
+                <p className="mt-1 text-sm font-semibold text-emerald-600">
+                  Connected
+                </p>
+              </div>
+            </div>
           </div>
-
         </div>
 
-      </section>
+        {/* NOTIFICATIONS */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-slate-100 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50">
+              <HiOutlineBell className="h-5 w-5 text-purple-600" />
+            </div>
 
-      {/* Notifications */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div>
+              <h2 className="font-bold text-slate-800">
+                Notification Preferences
+              </h2>
 
-        <div className="border-b border-slate-100 px-6 py-5">
-
-          <div className="flex items-center gap-2">
-            <HiOutlineBell className="h-5 w-5 text-indigo-600" />
-
-            <h2 className="text-lg font-bold text-slate-800">
-              Notifications
-            </h2>
+              <p className="text-xs text-slate-400">
+                Configure how SmartMail-AI highlights activity.
+              </p>
+            </div>
           </div>
 
-          <p className="mt-1 text-sm text-slate-500">
-            Control SmartMail AI notifications.
-          </p>
+          <div className="p-6">
+            <div className="rounded-xl bg-slate-50 p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold text-slate-700">
+                    Notifications
+                  </p>
 
+                  <p className="mt-1 text-xs text-slate-400">
+                    {notifications
+                      ? "Notifications are enabled."
+                      : "Notifications are disabled."}
+                  </p>
+                </div>
+
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                    notifications
+                      ? "bg-emerald-50 text-emerald-600"
+                      : "bg-slate-200 text-slate-500"
+                  }`}
+                >
+                  {notifications ? "Enabled" : "Disabled"}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-xl bg-slate-50 p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-semibold text-slate-700">
+                    Priority Alerts
+                  </p>
+
+                  <p className="mt-1 text-xs text-slate-400">
+                    {highPriorityAlerts
+                      ? "High priority alerts are enabled."
+                      : "High priority alerts are disabled."}
+                  </p>
+                </div>
+
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                    highPriorityAlerts
+                      ? "bg-orange-50 text-orange-600"
+                      : "bg-slate-200 text-slate-500"
+                  }`}
+                >
+                  {highPriorityAlerts ? "Enabled" : "Disabled"}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-center justify-between px-6 py-5">
+        {/* SMARTMAIL INFORMATION */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-slate-100 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50">
+              <HiOutlineSparkles className="h-5 w-5 text-purple-600" />
+            </div>
 
-          <div className="pr-6">
-            <p className="font-medium text-slate-700">
-              AI Alerts
-            </p>
+            <div>
+              <h2 className="font-bold text-slate-800">SmartMail-AI</h2>
 
-            <p className="mt-1 text-sm text-slate-400">
-              Get notified about important or suspicious emails.
-            </p>
+              <p className="text-xs text-slate-400">Application information.</p>
+            </div>
           </div>
 
-          <button
-            onClick={() =>
-              setNotifications(!notifications)
-            }
-            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              notifications
-                ? "bg-indigo-600"
-                : "bg-slate-300"
-            }`}
-          >
-            <span
-              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${
-                notifications
-                  ? "left-6"
-                  : "left-1"
-              }`}
-            />
-          </button>
+          <div className="space-y-4 p-6">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+              <span className="text-sm text-slate-500">Application</span>
 
+              <span className="text-sm font-semibold text-slate-700">
+                SmartMail-AI
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+              <span className="text-sm text-slate-500">Version</span>
+
+              <span className="text-sm font-semibold text-slate-700">
+                1.0.0
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+              <span className="text-sm text-slate-500">AI Classification</span>
+
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600">
+                Active
+              </span>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+              <HiOutlineInformationCircle className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+
+              <p className="text-xs leading-5 text-indigo-600">
+                SmartMail-AI connects to Gmail through Google OAuth and uses an
+                AI classification service to analyze email messages.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
 
-      </section>
+      {/* ACTIONS */}
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:justify-end">
+        <button
+          type="button"
+          onClick={resetSettings}
+          className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          Reset Defaults
+        </button>
 
-      {/* Appearance */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-        <div className="border-b border-slate-100 px-6 py-5">
-
-          <div className="flex items-center gap-2">
-            <HiOutlineMoon className="h-5 w-5 text-indigo-600" />
-
-            <h2 className="text-lg font-bold text-slate-800">
-              Appearance
-            </h2>
-          </div>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Customize the appearance of SmartMail AI.
-          </p>
-
-        </div>
-
-        <div className="flex items-center justify-between px-6 py-5">
-
-          <div className="pr-6">
-            <p className="font-medium text-slate-700">
-              Dark Mode
-            </p>
-
-            <p className="mt-1 text-sm text-slate-400">
-              Use a darker appearance throughout the application.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              darkMode
-                ? "bg-indigo-600"
-                : "bg-slate-300"
-            }`}
-          >
-            <span
-              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${
-                darkMode
-                  ? "left-6"
-                  : "left-1"
-              }`}
-          />
-          </button>
-
-        </div>
-
-      </section>
-
-      {/* Privacy */}
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-        <div className="flex gap-4 px-6 py-6">
-
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50">
-            <HiOutlineShieldCheck className="h-6 w-6 text-emerald-600" />
-          </div>
-
-          <div>
-            <h2 className="font-bold text-slate-800">
-              Privacy & Security
-            </h2>
-
-            <p className="mt-1 text-sm leading-6 text-slate-500">
-              SmartMail AI uses Gmail authorization to access the
-              email information required for classification. Your
-              Gmail password is never stored by SmartMail AI.
-            </p>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Disconnect */}
-      <section className="rounded-2xl border border-red-100 bg-red-50 p-6">
-
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-          <div>
-            <h2 className="font-bold text-red-700">
-              Gmail Connection
-            </h2>
-
-            <p className="mt-1 text-sm text-red-600">
-              Disconnect your Gmail account from SmartMail AI.
-            </p>
-          </div>
-
-          <button
-            onClick={() =>
-              alert("Gmail disconnect will be implemented with OAuth.")
-            }
-            className="flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-100"
-          >
-            <HiOutlineArrowRightOnRectangle className="h-5 w-5" />
-            Disconnect Gmail
-          </button>
-
-        </div>
-
-      </section>
-
+        <button
+          type="button"
+          onClick={saveSettings}
+          className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+        >
+          Save Settings
+        </button>
+      </div>
     </div>
   );
 }

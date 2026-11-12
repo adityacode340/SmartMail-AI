@@ -1,0 +1,37 @@
+text,category
+"Your salary for September has been credited to your bank account. Please check your account statement for the updated balance.",Finance
+"Your credit card payment of Rs. 8,450 is due on October 5. Please make the payment before the due date.",Finance
+"Your electricity bill of Rs. 2,340 is generated for this month. The payment deadline is October 3.",Finance
+"Your personal loan EMI of Rs. 12,500 is scheduled for automatic deduction tomorrow.",Finance
+"Your bank has received your KYC documents. We will notify you once the verification is completed.",Finance
+"Your mutual fund investment statement for the current quarter is now available.",Finance
+"Your order #45821 has been shipped and will arrive tomorrow. Track your package using the delivery link.",Shopping
+"Thank you for your purchase. Your new wireless headphones have been ordered successfully.",Shopping
+"Your return request has been accepted. The refund will be processed after the product is received.",Shopping
+"The package containing your laptop stand has been delivered today.",Shopping
+"Your shopping cart has been saved. The items will remain available for a limited time.",Shopping
+"Your replacement order has been dispatched and is expected to arrive within three business days.",Shopping
+"Just checking in to see how you are doing. Let me know if you are free this weekend.",Personal
+"Mom and Dad are planning a family dinner on Sunday. Please let us know if you can join.",Personal
+"Here are the photos from our trip last weekend. Hope you enjoy them!",Personal
+"Don't forget that we are meeting for lunch tomorrow at 1 PM.",Personal
+"Happy birthday! Wishing you a wonderful day filled with happiness and good memories.",Personal
+"We are planning a short vacation next month. Let me know which dates work for you.",Personal
+"Get 50% off on selected products this weekend. Use coupon code SAVE50 before midnight.",Promotions
+"Flash Sale: Buy one get one free on selected items. Offer valid today only.",Promotions
+"Congratulations! You have unlocked an exclusive discount available only to our subscribers.",Promotions
+"Upgrade your membership today and receive three months free.",Promotions
+"Don't miss our festive sale with discounts of up to 70% on selected products.",Promotions
+"Subscribe to our newsletter and receive special offers, coupons, and early access to new deals.",Promotions
+"Your assignment submission deadline has been extended to Friday at 11:59 PM.",Education
+"The examination timetable for the upcoming semester has been published on the student portal.",Education
+"Your online course certificate is now available for download.",Education
+"Tomorrow's lecture will cover machine learning classification algorithms and evaluation metrics.",Education
+"Your professor has uploaded new study material for the database management course.",Education
+"Registration for the next semester's laboratory sessions is now open.",Education
+"Please complete your employee onboarding documents before your first day at the company.",Work
+"The team meeting has been moved to 3 PM tomorrow. Please review the agenda before joining.",Work
+"Your timesheet for this week is incomplete. Please submit the remaining hours before Friday.",Work
+"HR has shared the updated company leave policy for all employees.",Work
+"Please review the attached project report and provide your feedback before the client meeting.",Work
+"The monthly performance review meeting has been scheduled for next Wednesday.",Work

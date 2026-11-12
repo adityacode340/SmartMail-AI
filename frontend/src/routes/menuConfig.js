@@ -3,6 +3,7 @@ import {
   HiOutlineInbox,
   HiOutlineSparkles,
   HiOutlineChartBar,
+  HiOutlineUserCircle,
   HiOutlineClock,
   HiOutlineCog6Tooth,
   HiOutlineArrowRightOnRectangle,
@@ -14,26 +15,37 @@ export const menuItems = [
     path: "/dashboard",
     icon: HiOutlineHome,
   },
+
   {
     title: "Inbox",
     path: "/inbox",
     icon: HiOutlineInbox,
   },
+
   {
     title: "AI Insights",
     path: "/insights",
     icon: HiOutlineSparkles,
   },
+
   {
     title: "Analytics",
     path: "/analytics",
     icon: HiOutlineChartBar,
   },
+
+  {
+    title: "Profile",
+    path: "/profile",
+    icon: HiOutlineUserCircle,
+  },
+
   {
     title: "History",
     path: "/history",
     icon: HiOutlineClock,
   },
+
   {
     title: "Settings",
     path: "/settings",

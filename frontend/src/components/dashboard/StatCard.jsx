@@ -1,7 +1,6 @@
 function StatCard({
   title,
   value,
-  change,
   icon: Icon,
   iconBg,
   iconColor,
@@ -21,14 +20,8 @@ function StatCard({
             {value}
           </h3>
 
-          <p className="mt-2 text-xs">
-            <span className="font-semibold text-emerald-500">
-              {change}
-            </span>
-
-            <span className="ml-1 text-slate-400">
-              from last week
-            </span>
+          <p className="mt-2 text-xs text-slate-400">
+            Live Gmail data
           </p>
         </div>
 

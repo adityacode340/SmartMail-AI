@@ -1,13 +1,11 @@
-import {
-  HiOutlineMagnifyingGlass,
-  HiOutlineFunnel,
-} from "react-icons/hi2";
+import { HiOutlineMagnifyingGlass, HiOutlineFunnel } from "react-icons/hi2";
 
 function SearchBar({
   searchTerm,
   setSearchTerm,
   category,
   setCategory,
+  categories = [],
 }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
@@ -17,7 +15,7 @@ function SearchBar({
 
         <input
           type="text"
-          placeholder="Search emails..."
+          placeholder="Search sender, subject or email content..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
@@ -31,16 +29,15 @@ function SearchBar({
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-full min-w-[170px] appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-8 text-sm text-slate-600 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+          className="h-full min-w-[180px] appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-8 text-sm text-slate-600 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
         >
           <option value="All">All Categories</option>
-          <option value="Work">Work</option>
-          <option value="Personal">Personal</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Promotions">Promotions</option>
-          <option value="Education">Education</option>
-          <option value="Finance">Finance</option>
-          <option value="Spam">Spam</option>
+
+          {categories.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
         </select>
       </div>
     </div>

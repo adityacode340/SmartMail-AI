@@ -6,6 +6,7 @@ import {
   LineElement,
   Tooltip,
   Legend,
+  Filler,
 } from "chart.js";
 
 import { Line } from "react-chartjs-2";
@@ -16,29 +17,57 @@ ChartJS.register(
   PointElement,
   LineElement,
   Tooltip,
-  Legend
+  Legend,
+  Filler,
 );
 
-function WeeklyActivityChart() {
+function WeeklyActivityChart({ activityCounts = {} }) {
+  const activity = {
+    Mon: 0,
+    Tue: 0,
+    Wed: 0,
+    Thu: 0,
+    Fri: 0,
+    Sat: 0,
+    Sun: 0,
+    ...activityCounts,
+  };
+
   const data = {
-    labels: [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat",
-      "Sun",
-    ],
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
 
     datasets: [
       {
-        label: "Emails Received",
-        data: [42, 58, 51, 76, 64, 38, 29],
+        label: "Messages received in the last 7 days",
+
+        data: [
+          activity.Mon,
+          activity.Tue,
+          activity.Wed,
+          activity.Thu,
+          activity.Fri,
+          activity.Sat,
+          activity.Sun,
+        ],
+
+        borderColor: "#6366F1",
+        backgroundColor: "rgba(99, 102, 241, 0.10)",
+
         tension: 0.4,
-        fill: false,
+
+        fill: true,
+
         borderWidth: 3,
+
         pointRadius: 4,
+
+        pointHoverRadius: 6,
+
+        pointBackgroundColor: "#6366F1",
+
+        pointBorderColor: "#FFFFFF",
+
+        pointBorderWidth: 2,
       },
     ],
   };
@@ -50,6 +79,10 @@ function WeeklyActivityChart() {
     scales: {
       y: {
         beginAtZero: true,
+
+        ticks: {
+          stepSize: 1,
+        },
 
         grid: {
           color: "#E2E8F0",
@@ -66,6 +99,14 @@ function WeeklyActivityChart() {
     plugins: {
       legend: {
         display: false,
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            return ` ${context.raw} emails`;
+          },
+        },
       },
     },
   };

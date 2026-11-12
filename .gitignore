@@ -1,5 +1,16 @@
 node_modules/
 .env
+.env.*
+!.env.example
 .env.local
 dist/
 build/
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/.venv-*/
+**/venv/
+**/venv-*/
+ML/dataset/enron_raw.csv
+backend/data/category-feedback.json
+backend/data/category-feedback.json.tmp

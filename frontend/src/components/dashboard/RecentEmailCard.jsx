@@ -2,45 +2,65 @@ import {
   HiOutlineEnvelope,
   HiOutlineChevronRight,
 } from "react-icons/hi2";
+import { useNavigate } from "react-router-dom";
 
-const emails = [
-  {
-    sender: "John Smith",
-    subject: "Project Meeting Tomorrow",
-    category: "Work",
-    time: "10:42 AM",
-    color: "bg-blue-100 text-blue-600",
-  },
-  {
-    sender: "Amazon",
-    subject: "Your order has been shipped",
-    category: "Shopping",
-    time: "9:18 AM",
-    color: "bg-orange-100 text-orange-600",
-  },
-  {
-    sender: "University",
-    subject: "Assignment submission deadline",
-    category: "Education",
-    time: "Yesterday",
-    color: "bg-purple-100 text-purple-600",
-  },
-  {
-    sender: "Netflix",
-    subject: "Your monthly subscription",
-    category: "Promotions",
-    time: "Yesterday",
-    color: "bg-red-100 text-red-600",
-  },
-];
+function RecentEmailCard({ emails = [] }) {
+  const navigate = useNavigate();
 
-function RecentEmailCard() {
+  const getCategoryStyle = (category) => {
+    const styles = {
+      Work: "bg-blue-100 text-blue-600",
+      Education: "bg-purple-100 text-purple-600",
+      Personal: "bg-green-100 text-green-600",
+      Shopping: "bg-orange-100 text-orange-600",
+      Promotions: "bg-yellow-100 text-yellow-600",
+      Finance: "bg-cyan-100 text-cyan-600",
+      Spam: "bg-red-100 text-red-600",
+      Unclassified: "bg-slate-100 text-slate-500",
+    };
+
+    return (
+      styles[category] ||
+      "bg-indigo-100 text-indigo-600"
+    );
+  };
+
+  const formatTime = (dateString) => {
+    if (!dateString) return "";
+
+    const date = new Date(dateString);
+
+    if (Number.isNaN(date.getTime())) {
+      return dateString;
+    }
+
+    const now = new Date();
+
+    const sameDay =
+      date.toDateString() === now.toDateString();
+
+    if (sameDay) {
+      return date.toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    }
+
+    return date.toLocaleDateString([], {
+      day: "numeric",
+      month: "short",
+    });
+  };
+
+  const handleEmailClick = (emailId) => {
+    navigate(`/insights/${emailId}`);
+  };
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
 
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
-
         <div>
           <h2 className="text-lg font-bold text-slate-800">
             Recent Emails
@@ -51,64 +71,88 @@ function RecentEmailCard() {
           </p>
         </div>
 
-        <button className="text-sm font-semibold text-indigo-600 transition hover:text-indigo-700">
+        <button
+          onClick={() => navigate("/inbox")}
+          className="text-sm font-medium text-indigo-600 transition hover:text-indigo-700"
+        >
           View All
         </button>
-
       </div>
 
       {/* Emails */}
       <div className="divide-y divide-slate-100">
 
-        {emails.map((email) => (
-          <div
-            key={email.subject}
-            className="flex items-center gap-4 px-6 py-4 transition hover:bg-slate-50"
-          >
+        {emails.length === 0 ? (
+          <div className="px-6 py-10 text-center">
 
-            {/* Icon */}
-            <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${email.color}`}
-            >
-              <HiOutlineEnvelope className="h-5 w-5" />
-            </div>
+            <HiOutlineEnvelope className="mx-auto h-8 w-8 text-slate-300" />
 
-            {/* Content */}
-            <div className="min-w-0 flex-1">
-
-              <div className="flex items-center justify-between gap-4">
-
-                <p className="truncate text-sm font-semibold text-slate-800">
-                  {email.sender}
-                </p>
-
-                <span className="shrink-0 text-xs text-slate-400">
-                  {email.time}
-                </span>
-
-              </div>
-
-              <div className="mt-1 flex items-center gap-2">
-
-                <p className="truncate text-sm text-slate-500">
-                  {email.subject}
-                </p>
-
-                <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
-                  {email.category}
-                </span>
-
-              </div>
-
-            </div>
-
-            <HiOutlineChevronRight className="h-4 w-4 shrink-0 text-slate-300" />
+            <p className="mt-3 text-sm text-slate-500">
+              No recent emails available.
+            </p>
 
           </div>
-        ))}
+        ) : (
+
+          emails.map((email) => (
+
+            <button
+              key={email.id}
+              onClick={() => handleEmailClick(email.id)}
+              className="flex w-full items-center gap-4 px-6 py-4 text-left transition hover:bg-slate-50"
+            >
+
+              {/* Icon */}
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${getCategoryStyle(
+                  email.category
+                )}`}
+              >
+                <HiOutlineEnvelope className="h-5 w-5" />
+              </div>
+
+              {/* Email Content */}
+              <div className="min-w-0 flex-1">
+
+                <div className="flex items-center justify-between gap-4">
+
+                  <p className="truncate text-sm font-semibold text-slate-800">
+                    {email.sender || "Unknown sender"}
+                  </p>
+
+                  <span className="shrink-0 text-xs text-slate-400">
+                    {formatTime(email.date)}
+                  </span>
+
+                </div>
+
+                <div className="mt-1 flex items-center gap-2">
+
+                  <p className="truncate text-sm text-slate-500">
+                    {email.subject || "No subject"}
+                  </p>
+
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${getCategoryStyle(
+                      email.category
+                    )}`}
+                  >
+                    {email.category || "Unclassified"}
+                  </span>
+
+                </div>
+
+              </div>
+
+              {/* Arrow */}
+              <HiOutlineChevronRight className="h-4 w-4 shrink-0 text-slate-300" />
+
+            </button>
+
+          ))
+        )}
 
       </div>
-
     </div>
   );
 }

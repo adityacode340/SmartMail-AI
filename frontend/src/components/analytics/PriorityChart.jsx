@@ -9,22 +9,28 @@ import {
 
 import { Bar } from "react-chartjs-2";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip,
-  Legend
-);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
-function PriorityChart() {
+function PriorityChart({
+  priorityCounts = {
+    high: 0,
+    medium: 0,
+    low: 0,
+  },
+}) {
   const data = {
-    labels: ["High", "Medium", "Low"],
+    labels: ["High confidence", "Medium confidence", "Low confidence"],
 
     datasets: [
       {
         label: "Emails",
-        data: [18, 32, 50],
+
+        data: [priorityCounts.high, priorityCounts.medium, priorityCounts.low],
+
+        backgroundColor: ["#22C55E", "#F59E0B", "#94A3B8"],
+
+        hoverBackgroundColor: ["#16A34A", "#D97706", "#64748B"],
+
         borderRadius: 8,
         borderSkipped: false,
       },
@@ -40,7 +46,7 @@ function PriorityChart() {
         beginAtZero: true,
 
         ticks: {
-          stepSize: 10,
+          stepSize: 1,
         },
 
         grid: {
@@ -58,6 +64,14 @@ function PriorityChart() {
     plugins: {
       legend: {
         display: false,
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            return ` ${context.raw} emails`;
+          },
+        },
       },
     },
   };
